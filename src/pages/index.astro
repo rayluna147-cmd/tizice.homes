@@ -11,6 +11,14 @@ const allArticles = (await getCollection('articles'))
   .sort((a, b) => b.data.updatedAt.localeCompare(a.data.updatedAt));
 
 const featuredReview = allArticles.find((a) => a.data.slug === 'six-airports-ranking-and-value-review');
+const tutorialSlugs = [
+  'airport-beginner-tutorial-clash-shadowrocket',
+  'proxy-protocols-explained-ss-vless-trojan-hysteria2',
+  'airport-avoid-scam-and-selection-guide',
+];
+const tutorialArticles = tutorialSlugs
+  .map((slug) => allArticles.find((a) => a.data.slug === slug))
+  .filter((a): a is NonNullable<typeof a> => Boolean(a));
 const coreGuides = allArticles.filter((a) => a.data.category === '测速' && a.data.slug !== 'six-airports-ranking-and-value-review').slice(0, 5);
 const latestArticles = allArticles.slice(0, 8);
 const featuredBrands = getFeaturedBrands(6);
@@ -95,7 +103,31 @@ const featuredBrands = getFeaturedBrands(6);
     </div>
   </section>
 
-  <!-- 3. 选购与自测方法指南 -->
+  <!-- 3. 新手教程与核心科普专栏 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">TUTORIALS &amp; EXPLAINERS</p>
+          <h2>新手教程与核心科普专栏</h2>
+          <p>零基础客户端配置、五大代理协议彻底科普与买机场防坑实话，解决选型与使用过程中的核心疑问。</p>
+        </div>
+        <a href="/guides/" class="section-more">浏览全部深度文章 →</a>
+      </div>
+      <div class="three-col">
+        {tutorialArticles.map((article) => (
+          <article class="editorial-block">
+            <span class="tag tag-accent" style="margin-bottom: 0.65rem;">{article.data.category} · 深度长文</span>
+            <h3><a href={`/guides/${article.data.slug}/`}>{article.data.title}</a></h3>
+            <p>{article.data.directAnswer}</p>
+            <a href={`/guides/${article.data.slug}/`} class="section-more">阅读全文 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 选购与自测方法指南 -->
   <section class="section">
     <div class="container">
       <div class="section-header">
