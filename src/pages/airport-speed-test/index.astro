@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '测速指南', href: '/speed-test/' },
+  { name: '机场测速', href: '/airport-speed-test/' },
+];
+---
+
+<BaseLayout
+  title="机场测速专题：节点速度、晚高峰与稳定性评估 - TIZICE"
+  description="解析机场测速的核心维度，包括订阅批量测速与单节点深度测速的区别、三网运营商差异、晚高峰降速识别与测速报告阅读方法。"
+  pathname="/airport-speed-test/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container article-container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">AIRPORT SPEED TEST</p>
+      <h1>机场测速：如何科学评估多节点代理服务的真实表现</h1>
+
+      <div class="answer-box">
+        <p class="answer-box-title">直接结论</p>
+        <p style="margin: 0;">
+          机场测速不应只看某一张全绿的峰值测速图。客观评估应结合“批量连通性初筛 + 主力节点单线程测速 + 晚高峰（20:00–23:00）多轮采样”，并核对测试地与自身运营商是否一致。
+        </p>
+      </div>
+
+      <div class="prose">
+        <h2>一、机场测速与普通宽带测速的区别</h2>
+        <p>
+          普通宽带测速只经过“本地设备 → 光猫 → 本地运营商 → 就近测速服务器”，路径短且变量少。而机场测速经过“本地设备 → 代理客户端加密 → 本地运营商 → 国内中转/国际出口 → 海外落地节点 → 目标测速服务器”，任何一个环节拥堵都会影响最终结果。
+        </p>
+
+        <h2>二、机场测速必须记录的五类环境参数</h2>
+        <ul>
+          <li><strong>本地宽带基线</strong>：裸连下载、上传与物理接入方式（有线千兆优先）。</li>
+          <li><strong>运营商与地区</strong>：电信、联通、移动在不同国际出口上的路由差异极大。</li>
+          <li><strong>客户端与协议</strong>：Mihomo、sing-box 或 Xray 内核及实际协议（SS/VLESS/Trojan/Hysteria2）。</li>
+          <li><strong>测试时间段</strong>：明确区分平峰（如 10:00–16:00）与晚高峰（20:00–23:00）。</li>
+          <li><strong>测速目标服务器</strong>：确保测速点与落地节点地区相近，避免跨洲回程干扰。</li>
+        </ul>
+
+        <h2>三、延伸阅读与相关专题</h2>
+        <ul>
+          <li><a href="/guides/how-to-run-airport-speed-test/">机场测速应该如何进行？（完整操作步骤）</a></li>
+          <li><a href="/guides/how-to-read-speed-test-report/">机场测速报告怎么看？识别常见数据误区</a></li>
+          <li><a href="/speed/peak-hours/">机场晚高峰速度专题</a></li>
+          <li><a href="/reports/">查看 TIZICE 测试报告库</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

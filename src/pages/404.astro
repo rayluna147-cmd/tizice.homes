@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到（404） - TIZICE"
+  description="你访问的页面不存在或已移动，请返回首页或使用站内搜索查找梯子测速与机场实测资料。"
+  pathname="/404/"
+  noindex={true}
+>
+  <section class="section">
+    <div class="container article-container">
+      <p class="eyebrow">HTTP 404</p>
+      <h1>页面未找到</h1>
+      <p class="lead">你访问的链接可能已失效、拼写有误或尚未公开发布。</p>
+      <div class="hero-actions">
+        <a href="/" class="btn btn-primary">返回首页</a>
+        <a href="/search/" class="btn btn-secondary">站内搜索</a>
+        <a href="/sitemap/" class="btn btn-secondary">查看网站地图</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

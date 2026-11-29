@@ -1,0 +1,93 @@
+{
+  "site": "https://tizice.homes",
+  "updatedAt": "2026-11-29",
+  "clusters": [
+    {
+      "id": "speed-test-core",
+      "name": "梯子与机场测速核心",
+      "pillarUrl": "/speed-test/",
+      "keywords": ["梯子测速", "机场测速", "梯子实测", "机场实测", "机场速度测试", "机场测速报告"],
+      "supportingUrls": [
+        "/airport-speed-test/",
+        "/ladder-speed-test/",
+        "/guides/complete-ladder-speed-test-guide/",
+        "/guides/how-to-run-airport-speed-test/",
+        "/guides/how-to-read-speed-test-report/",
+        "/guides/how-to-build-credible-speed-report/"
+      ]
+    },
+    {
+      "id": "speed-and-stability",
+      "name": "速度、延迟与稳定性",
+      "pillarUrl": "/speed/",
+      "keywords": ["下载速度测试", "上传速度测试", "机场延迟", "网络抖动", "丢包率", "机场稳定性测试", "机场晚高峰速度"],
+      "supportingUrls": [
+        "/speed/download/",
+        "/speed/upload/",
+        "/speed/ping/",
+        "/speed/jitter/",
+        "/speed/packet-loss/",
+        "/speed/stability/",
+        "/speed/peak-hours/"
+      ]
+    },
+    {
+      "id": "routes",
+      "name": "线路类型与路由分析",
+      "pillarUrl": "/routes/",
+      "keywords": ["中转机场测速", "BGP机场测试", "直连机场测速", "IPLC线路测试", "IEPL线路测试", "中转和直连区别"],
+      "supportingUrls": [
+        "/routes/relay/",
+        "/routes/bgp/",
+        "/routes/direct/",
+        "/routes/iplc-iepl/",
+        "/routes/comparison/"
+      ]
+    },
+    {
+      "id": "ip-analysis",
+      "name": "IP 属性与 ASN 核验",
+      "pillarUrl": "/ip/",
+      "keywords": ["原生IP测试", "家宽IP测试", "住宅IP测试", "机房IP", "ASN查询"],
+      "supportingUrls": [
+        "/ip/native/",
+        "/ip/home-broadband/",
+        "/ip/residential/",
+        "/ip/asn/"
+      ]
+    },
+    {
+      "id": "clients",
+      "name": "客户端兼容性与平台指南",
+      "pillarUrl": "/clients/",
+      "keywords": ["Clash兼容性测试", "Clash Verge Rev", "Shadowrocket", "Quantumult X", "Stash", "v2rayN", "v2rayNG", "sing-box"],
+      "supportingUrls": [
+        "/clients/windows/",
+        "/clients/macos/",
+        "/clients/android/",
+        "/clients/ios/",
+        "/clients/clash/",
+        "/clients/clash-verge-rev/",
+        "/clients/shadowrocket/",
+        "/clients/quantumult-x/",
+        "/clients/stash/",
+        "/clients/v2rayn/",
+        "/clients/v2rayng/",
+        "/clients/sing-box/"
+      ]
+    },
+    {
+      "id": "brands-and-reports",
+      "name": "品牌档案与实测报告",
+      "pillarUrl": "/reports/",
+      "keywords": ["机场测速报告", "机场实测", "机场品牌档案"],
+      "supportingUrls": [
+        "/reports/latest/",
+        "/reports/brand/",
+        "/reports/comparison/",
+        "/reports/history/",
+        "/brands/"
+      ]
+    }
+  ]
+}

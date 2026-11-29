@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '推广披露', href: '/disclosure/' },
+];
+---
+
+<BaseLayout
+  title="商业推广与联盟链接披露 - TIZICE"
+  description="TIZICE 商业合作、推广链接与测评独立性声明：明确区分推广关系与独立实测，绝不将广告伪装为评测报告。"
+  pathname="/disclosure/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container article-container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">DISCLOSURE</p>
+      <h1>商业推广与联盟链接披露</h1>
+
+      <div class="prose">
+        <h2>一、商业模式说明</h2>
+        <p>
+          TIZICE 致力于通过高质量原创技术内容与可追溯的网络测试报告获取自然搜索流量。未来在已核验的机场品牌档案页中，部分前往服务商官网的链接可能包含推广（Affiliate）参数；当读者通过此类链接注册或购买时，本站可能获得一定比例的佣金，但这不会增加你的购买成本。
+        </p>
+
+        <h2>二、编辑独立性承诺</h2>
+        <ul>
+          <li><strong>不出售排名</strong>：任何服务商均不可通过付费购买测试成绩或强行置顶排名。</li>
+          <li><strong>显式标注</strong>：凡存在商业推广关系的品牌页面，均在页面顶部明确标注。</li>
+          <li><strong>优势与不足并存</strong>：品牌档案必须同时记录优势、不足与适用边界。</li>
+          <li><strong>禁止伪装广告</strong>：严禁将服务商投稿或软文伪装成 TIZICE 独立实测报告。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

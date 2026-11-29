@@ -1,0 +1,36 @@
+keyword,cluster,intent,target_url,page_type,priority,status
+梯子测速,core,informational_commercial,/,home,S,published
+机场测速,core,informational_commercial,/airport-speed-test/,hub,S,published
+梯子实测,core,informational_commercial,/ladder-speed-test/,hub,S,published
+机场实测,core,informational_commercial,/reports/,hub,S,published
+机场速度测试,speed,informational,/speed-test/,hub,S,published
+机场稳定性测试,stability,informational,/speed/stability/,topic,S,published
+机场测速报告,reports,informational,/reports/latest/,hub,S,published
+下载速度测试,speed,informational,/speed/download/,topic,A,published
+上传速度测试,speed,informational,/speed/upload/,topic,A,published
+机场延迟,latency,informational,/speed/ping/,topic,A,published
+网络抖动,stability,informational,/speed/jitter/,topic,A,published
+丢包率,stability,informational,/speed/packet-loss/,topic,A,published
+机场晚高峰速度,stability,informational,/speed/peak-hours/,topic,A,published
+中转机场测速,routes,informational,/routes/relay/,topic,A,published
+BGP机场测试,routes,informational,/routes/bgp/,topic,A,published
+直连机场测速,routes,informational,/routes/direct/,topic,A,published
+IPLC线路测试,routes,informational,/routes/iplc-iepl/,topic,A,published
+中转和直连区别,routes,informational,/routes/comparison/,topic,A,published
+原生IP测试,ip,informational,/ip/native/,topic,A,published
+家宽IP测试,ip,informational,/ip/home-broadband/,topic,A,published
+住宅IP测试,ip,informational,/ip/residential/,topic,A,published
+ASN查询,ip,informational,/ip/asn/,topic,A,published
+Clash兼容性测试,clients,informational,/clients/clash/,client,A,published
+Clash Verge Rev,clients,informational,/clients/clash-verge-rev/,client,A,published
+Shadowrocket,clients,informational,/clients/shadowrocket/,client,A,published
+Quantumult X,clients,informational,/clients/quantumult-x/,client,A,published
+Stash,clients,informational,/clients/stash/,client,B,published
+v2rayN,clients,informational,/clients/v2rayn/,client,A,published
+v2rayNG,clients,informational,/clients/v2rayng/,client,A,published
+sing-box,clients,informational,/clients/sing-box/,client,A,published
+Windows机场客户端,clients,informational,/clients/windows/,platform,A,published
+Mac机场客户端,clients,informational,/clients/macos/,platform,A,published
+Android机场客户端,clients,informational,/clients/android/,platform,A,published
+iOS机场客户端,clients,informational,/clients/ios/,platform,A,published
+机场品牌档案,brands,commercial_investigation,/brands/,hub,A,published

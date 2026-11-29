@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '站内搜索', href: '/search/' },
+];
+---
+
+<BaseLayout
+  title="站内搜索 - TIZICE"
+  description="通过 Pagefind 搜索 TIZICE 全站文章、测试报告、品牌档案、客户端兼容性、线路与 IP 指南。"
+  pathname="/search/"
+  noindex={true}
+>
+  <section class="section">
+    <div class="container article-container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">SITE SEARCH</p>
+      <h1>站内中文搜索</h1>
+      <p class="lead">
+        检索全站深度文章、测速指南、线路与 IP 专题、客户端百科及公开测试报告。搜索结果页已设置 <code>noindex</code>，不会污染搜索引擎索引。
+      </p>
+
+      <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+      <div id="search" style="margin-top: 1.5rem;"></div>
+      <script is:inline src="/pagefind/pagefind-ui.js"></script>
+      <script is:inline>
+        window.addEventListener('DOMContentLoaded', () => {
+          if (typeof PagefindUI !== 'undefined') {
+            new PagefindUI({
+              element: '#search',
+              showSubResults: true,
+              translations: {
+                placeholder: '输入关键词，例如：梯子测速、晚高峰、IPLC、Clash...',
+                zero_results: '未找到与“[SEARCH_TERM]”相关的内容',
+              },
+            });
+          } else {
+            const el = document.getElementById('search');
+            if (el) {
+              el.innerHTML = '<p style="color: var(--tizi-muted);">搜索索引将在生产构建（npm run build）后自动生成。</p>';
+            }
+          }
+        });
+      </script>
+    </div>
+  </section>
+</BaseLayout>

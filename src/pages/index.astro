@@ -1,0 +1,281 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../utils/site';
+import { getFeaturedBrands } from '../data/brands';
+import { CLIENTS_DATA } from '../data/clients';
+import { SPEED_TOPICS, ROUTE_TOPICS, IP_TOPICS } from '../data/topics';
+
+const allArticles = (await getCollection('articles'))
+  .filter((a) => a.data.contentStatus === 'PUBLISHED')
+  .sort((a, b) => b.data.updatedAt.localeCompare(a.data.updatedAt));
+
+const featuredReview = allArticles.find((a) => a.data.slug === 'six-airports-ranking-and-value-review');
+const coreGuides = allArticles.filter((a) => a.data.category === '测速' && a.data.slug !== 'six-airports-ranking-and-value-review').slice(0, 5);
+const latestArticles = allArticles.slice(0, 8);
+const featuredBrands = getFeaturedBrands(6);
+---
+
+<BaseLayout
+  title={SITE.defaultTitle}
+  description={SITE.defaultDescription}
+  pathname="/"
+>
+  <!-- 1. Hero -->
+  <section class="hero">
+    <div class="container fade-in-hero">
+      <p class="eyebrow">{SITE.subtitle}</p>
+      <h1>梯子测评与机场综合排名，先看清性价比再选择。</h1>
+      <p class="lead">
+        {SITE.slogan} TIZICE 持续核验主流机场的月付价格、流量配额、单 GB 成本与专属优惠码，同时提供线路架构、IP 核验、客户端兼容与自测避坑指南。
+      </p>
+      <div class="hero-actions">
+        <a href="#ranking" class="btn btn-primary">查看最新机场排名</a>
+        <a href="/guides/six-airports-ranking-and-value-review/" class="btn btn-secondary">阅读综合排名长文</a>
+        <a href="/brands/" class="btn btn-secondary">全部品牌档案</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 核心商业模块：精选机场综合排名（持续更新） -->
+  <section class="section" id="ranking">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">FEATURED RANKING</p>
+          <h2>精选机场综合排名（持续更新）</h2>
+          <p>按折前月付价格、月流量余量、单 GB 成本与主力/备用定位综合排序，叠加优惠码入手更划算。</p>
+        </div>
+        <a href="/brands/" class="section-more">查看全部品牌档案 →</a>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>品牌</th>
+              <th>折前月付 / 流量</th>
+              <th>优惠码</th>
+              <th>核心定位与推荐理由</th>
+              <th>直达入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            {featuredBrands.map((b) => (
+              <tr>
+                <td class="meta-mono"><strong>#{b.rank}</strong></td>
+                <td><a href={`/brands/${b.slug}/`} style="font-weight: 600;">{b.name}</a></td>
+                <td class="meta-mono">{b.plans[0]?.priceText} / {b.plans[0]?.trafficText}</td>
+                <td><code class="tag tag-accent">{b.couponCode ?? '无'}</code></td>
+                <td style="font-size: 0.9rem; color: var(--tizi-muted);">{b.summary}</td>
+                <td style="white-space: nowrap;">
+                  <a href={`/brands/${b.slug}/`} style="margin-right: 0.75rem;">详情</a>
+                  {b.affiliateUrl && (
+                    <a href={b.affiliateUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" style="font-weight: 600; color: var(--tizi-accent-dark);">官网 →</a>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {featuredReview && (
+        <div class="answer-box" style="margin-top: 1.5rem; margin-bottom: 0;">
+          <p class="answer-box-title">深度对比推荐阅读</p>
+          <p style="margin: 0;">
+            <a href={`/guides/${featuredReview.data.slug}/`} style="font-weight: 600;">{featuredReview.data.title} →</a>
+            <span style="color: var(--tizi-muted); font-size: 0.92rem; display: block; margin-top: 0.35rem;">
+              逐一拆解每一家为什么排在这个位置、适合什么人群，以及买完月付后如何 5 分钟自己验证晚高峰表现。含推广链接披露（<a href="/disclosure/">查看披露</a>）。
+            </span>
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- 3. 选购与自测方法指南 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">BUYING &amp; TESTING GUIDES</p>
+          <h2>梯子测评与自测避坑指南</h2>
+          <p>看懂单线程与多线程、延迟口径、晚高峰拥堵与测速报告，买完月付自己 5 分钟就能验证好坏。</p>
+        </div>
+        <a href="/speed-test/" class="section-more">进入测速方法专题 →</a>
+      </div>
+      <ul class="editorial-list">
+        {coreGuides.map((article) => (
+          <li class="editorial-list-item">
+            <a href={`/guides/${article.data.slug}/`}>{article.data.title}</a>
+            <span class="meta-mono">{article.data.updatedAt}</span>
+            <p class="editorial-list-desc">{article.data.directAnswer}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. 速度与延迟专题 & 5. 稳定性专题 -->
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">SPEED &amp; LATENCY</p>
+        <h2>速度与延迟解析</h2>
+        <p style="color: var(--tizi-muted); font-size: 0.94rem; margin-bottom: 1.25rem;">
+          拆解下载、上传与 Ping/RTT 延迟的技术口径，避免被单次多线程峰值误导。
+        </p>
+        <ul class="editorial-list">
+          {SPEED_TOPICS.slice(0, 3).map((t) => (
+            <li class="editorial-list-item">
+              <a href={`/speed/${t.slug}/`}>{t.h1}</a>
+              <span class="tag">速度/延迟</span>
+              <p class="editorial-list-desc">{t.directAnswer}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <p class="eyebrow">STABILITY &amp; PEAK HOURS</p>
+        <h2>稳定性与晚高峰专题</h2>
+        <p style="color: var(--tizi-muted); font-size: 0.94rem; margin-bottom: 1.25rem;">
+          聚焦网络抖动、丢包率、连接成功率与晚高峰（20:00–23:00）真实承载表现。
+        </p>
+        <ul class="editorial-list">
+          {SPEED_TOPICS.slice(3).map((t) => (
+            <li class="editorial-list-item">
+              <a href={`/speed/${t.slug}/`}>{t.h1}</a>
+              <span class="tag">稳定性</span>
+              <p class="editorial-list-desc">{t.directAnswer}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 线路与 IP 专题 -->
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <div class="section-header" style="margin-bottom: 1.25rem;">
+          <div>
+            <p class="eyebrow">ROUTES</p>
+            <h2>线路架构专题</h2>
+          </div>
+          <a href="/routes/" class="section-more">全部线路 →</a>
+        </div>
+        <ul class="editorial-list">
+          {ROUTE_TOPICS.map((t) => (
+            <li class="editorial-list-item">
+              <a href={`/routes/${t.slug}/`}>{t.h1}</a>
+              <span class="meta-mono">/routes/{t.slug}/</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <div class="section-header" style="margin-bottom: 1.25rem;">
+          <div>
+            <p class="eyebrow">IP &amp; ASN</p>
+            <h2>IP 与 ASN 核验专题</h2>
+          </div>
+          <a href="/ip/" class="section-more">全部 IP 专题 →</a>
+        </div>
+        <ul class="editorial-list">
+          {IP_TOPICS.map((t) => (
+            <li class="editorial-list-item">
+              <a href={`/ip/${t.slug}/`}>{t.h1}</a>
+              <span class="meta-mono">/ip/{t.slug}/</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 客户端兼容指南 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">CLIENT COMPATIBILITY</p>
+          <h2>客户端兼容指南</h2>
+          <p>覆盖 Windows、macOS、Android、iOS 平台及 Mihomo、sing-box、Xray 等主流内核。</p>
+        </div>
+        <a href="/clients/" class="section-more">全部客户端 →</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>客户端</th>
+              <th>支持平台</th>
+              <th>底层内核</th>
+              <th>核心协议支持</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CLIENTS_DATA.map((c) => (
+              <tr>
+                <td><a href={`/clients/${c.slug}/`} style="font-weight: 500;">{c.name}</a></td>
+                <td>{c.platforms.join(' / ')}</td>
+                <td class="meta-mono">{c.core}</td>
+                <td>{c.protocols.slice(0, 5).join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 最新深度文章 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">DEEP GUIDES</p>
+          <h2>最新深度文章</h2>
+          <p>系统化中文原创教程，覆盖机场选型、测速方法、稳定性诊断、线路原理与客户端兼容。</p>
+        </div>
+        <a href="/guides/" class="section-more">浏览全部 {allArticles.length} 篇文章 →</a>
+      </div>
+      <ul class="editorial-list">
+        {latestArticles.map((article) => (
+          <li class="editorial-list-item">
+            <a href={`/guides/${article.data.slug}/`}>{article.data.title}</a>
+            <span class="tag">{article.data.category}</span>
+            <p class="editorial-list-desc">{article.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 9. 编辑透明声明 -->
+  <section class="section-compact" style="border-bottom: none;">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">EDITORIAL &amp; DISCLOSURE</p>
+        <h2>克制、透明的独立测评原则</h2>
+        <p style="color: var(--tizi-muted); line-height: 1.8;">
+          TIZICE 明确区分套餐核验资料、编辑技术分析与独立实测数据。我们如实披露推广链接与优惠码，不伪造测速截图，持续为中文用户提供清晰、可核验的选购参考。
+        </p>
+      </div>
+      <div class="editorial-block">
+        <h3>核心公开文档</h3>
+        <ul class="footer-links" style="margin-top: 0.75rem;">
+          <li><a href="/editorial-policy/">编辑原则与审核机制 →</a></li>
+          <li><a href="/disclosure/">商业推广与联盟链接披露 →</a></li>
+          <li><a href="/methodology/">网络性能测试方法说明 →</a></li>
+          <li><a href="/about/">关于 TIZICE 梯子测评 →</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

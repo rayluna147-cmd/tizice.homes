@@ -1,0 +1,7 @@
+keyword,cluster,intent,suggested_url,notes,status
+机场测速工具对比,speed,informational,/guides/how-to-run-airport-speed-test/,已由核心测速文章覆盖，后续可扩展工具专题,planned
+单线程与多线程测速区别,speed,informational,/guides/download-vs-upload-speed/,可作为速度专题深化内容,backlog
+新加坡节点晚高峰表现,routes,informational,/speed/peak-hours/,待有真实多地区实测数据后补充,backlog
+日本软银与IIJ线路区别,routes,informational,/routes/comparison/,待补充真实路由追踪案例,backlog
+Hysteria2协议测速特性,clients,informational,/clients/sing-box/,待补充协议对比测试记录,backlog
+机场订阅转换与分流规则,clients,informational,/clients/clash/,待后续教程扩展,backlog

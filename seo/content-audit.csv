@@ -1,0 +1,7 @@
+url,title,content_status,published_at,updated_at,last_verified_at,source_type,audit_status,notes
+/,梯子测速与机场实测｜速度、延迟与稳定性报告 - TIZICE,PUBLISHED,2026-11-29,2026-11-29,2026-11-29,EDITORIAL_ANALYSIS,PASS,首页核心入口
+/speed-test/,梯子测速指南：测试方法、指标解读与误差控制 - TIZICE,PUBLISHED,2026-11-29,2026-11-29,2026-11-29,TECHNICAL_EXPLANATION,PASS,核心测速专题
+/airport-speed-test/,机场测速专题：节点速度、晚高峰与稳定性评估 - TIZICE,PUBLISHED,2026-11-29,2026-11-29,2026-11-29,TECHNICAL_EXPLANATION,PASS,机场测速专题
+/ladder-speed-test/,梯子实测专题：真实网络环境表现与复现标准 - TIZICE,PUBLISHED,2026-11-29,2026-11-29,2026-11-29,TECHNICAL_EXPLANATION,PASS,梯子实测专题
+/reports/,机场测试报告库：历史记录、对比与可比条件说明 - TIZICE,PUBLISHED,2026-11-29,2026-11-29,2026-11-29,EDITORIAL_ANALYSIS,PASS,待录入真实独立实测记录
+/brands/,机场品牌档案库：核验信息、线路与客户端兼容 - TIZICE,PUBLISHED,2026-11-29,2026-11-29,2026-11-29,PROVIDER_PUBLIC_INFO,PASS,首批6个模板档案待人工核验真实资料

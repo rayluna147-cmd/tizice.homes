@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '测试报告', href: '/reports/' },
+  { name: '测试对比', href: '/reports/comparison/' },
+];
+---
+
+<BaseLayout
+  title="机场测试对比：同环境可比条件横评规则 - TIZICE"
+  description="说明 TIZICE 机场横向对比的可比条件要求：同一地区、同一运营商、同一时段与同一客户端内核下才生成横向排名。"
+  pathname="/reports/comparison/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container article-container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">REPORTS / COMPARISON</p>
+      <h1>机场测试对比与可比条件规则</h1>
+      <div class="answer-box">
+        <p class="answer-box-title">可比性原则</p>
+        <p style="margin: 0;">
+          只有在相同测试地区、相同本地运营商、相同时间窗口（如同一周晚高峰）和同一测速工具口径下采集的报告，才允许参与横向排名。不满足可比条件时仅展示独立记录，绝不强行生成“第一名”。
+        </p>
+      </div>
+      <div class="editorial-block">
+        <h3>暂无公开实测记录</h3>
+        <p>目前尚未录入满足同组可比条件的实测数据。录入真实多品牌同环境测试批次后，本页将自动呈现横向对比表。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

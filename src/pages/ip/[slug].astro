@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { IP_TOPICS } from '../../data/topics';
+import { getCollection } from 'astro:content';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+export function getStaticPaths() {
+  return IP_TOPICS.map((topic) => ({
+    params: { slug: topic.slug },
+    props: { topic },
+  }));
+}
+
+const { topic } = Astro.props;
+const allArticles = await getCollection('articles');
+const relatedArticles = allArticles.filter(
+  (a) => a.data.contentStatus === 'PUBLISHED' && topic.relatedArticleSlugs.includes(a.data.slug)
+);
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: 'IP 与 ASN', href: '/ip/' },
+  { name: topic.h1, href: `/ip/${topic.slug}/` },
+];
+---
+
+<BaseLayout
+  title={topic.title}
+  description={topic.description}
+  pathname={`/ip/${topic.slug}/`}
+  updatedAt={topic.updatedAt}
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container article-container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">{topic.eyebrow}</p>
+      <h1>{topic.h1}</h1>
+
+      <div class="answer-box">
+        <p class="answer-box-title">核心结论</p>
+        <p style="margin: 0;">{topic.directAnswer}</p>
+      </div>
+
+      <div class="prose">
+        {topic.keyPoints.map((kp) => (
+          <>
+            <h2>{kp.title}</h2>
+            <p>{kp.body}</p>
+          </>
+        ))}
+
+        {relatedArticles.length > 0 && (
+          <>
+            <h2>相关深度文章</h2>
+            <ul>
+              {relatedArticles.map((a) => (
+                <li><a href={`/guides/${a.data.slug}/`}>{a.data.title}</a></li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        <p class="meta-mono" style="margin-top: 2rem;">
+          内容来源：编辑技术分析 · 最后核验：{topic.updatedAt} · <a href="/ip/">返回 IP 专题</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

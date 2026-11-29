@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../utils/site';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '联系与纠错', href: '/contact/' },
+];
+---
+
+<BaseLayout
+  title="联系与纠错反馈 - TIZICE"
+  description="联系 TIZICE 编辑部提交技术纠错、失效链接报告、品牌资料核验建议或公开研究合作。"
+  pathname="/contact/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container article-container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">CONTACT &amp; CORRECTIONS</p>
+      <h1>联系与纠错反馈</h1>
+      <div class="prose">
+        <p>如果你在阅读过程中发现技术表述偏差、软件版本变更、失效链接或需要核验的品牌信息，欢迎通过编辑部邮箱联系我们：</p>
+        <p class="meta-mono" style="font-size: 1rem;">{SITE.email}</p>
+        <p>提交纠错时，建议附上具体页面 URL、问题说明及可公开核验的参考链接。请注意：请勿在邮件中发送任何机场订阅链接、账号密码或私人访问令牌。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

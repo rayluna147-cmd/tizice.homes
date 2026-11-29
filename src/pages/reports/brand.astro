@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getPublishedBrands } from '../../data/brands';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const brands = getPublishedBrands();
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '测试报告', href: '/reports/' },
+  { name: '按品牌分类', href: '/reports/brand/' },
+];
+---
+
+<BaseLayout
+  title="按品牌查看机场测试报告 - TIZICE"
+  description="按机场品牌归档历史测试报告，支持追踪同一品牌在不同日期、地区与运营商下的速度与稳定性变化。"
+  pathname="/reports/brand/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container article-container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">REPORTS / BY BRAND</p>
+      <h1>按品牌查看测试报告</h1>
+      {brands.length > 0 ? (
+        <ul class="editorial-list">
+          {brands.map((b) => (
+            <li class="editorial-list-item">
+              <a href={`/brands/${b.slug}/reports/`}>#{b.rank} {b.name} 测试报告归档</a>
+              <span class="meta-mono">{b.plans[0]?.priceText} / {b.plans[0]?.trafficText}</span>
+              <p class="editorial-list-desc">{b.summary}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="editorial-block">
+          <h3>暂无公开实测记录</h3>
+          <p>
+            当前品牌档案库处于待核验状态，尚未有已发布品牌与关联实测报告。请查看 <a href="/brands/">品牌档案库规范</a>。
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

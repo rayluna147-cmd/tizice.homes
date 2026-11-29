@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '测速指南', href: '/speed-test/' },
+  { name: '梯子实测', href: '/ladder-speed-test/' },
+];
+---
+
+<BaseLayout
+  title="梯子实测专题：真实网络环境表现与复现标准 - TIZICE"
+  description="说明梯子实测与理论参数的差异，介绍网页加载、4K 流媒体起播、长连接稳定性与跨设备兼容性的实测评估方法。"
+  pathname="/ladder-speed-test/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container article-container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">REAL-WORLD TESTING</p>
+      <h1>梯子实测：从纸面参数回到真实使用场景</h1>
+
+      <div class="answer-box">
+        <p class="answer-box-title">直接结论</p>
+        <p style="margin: 0;">
+          梯子实测的核心价值在于检验“日常真实负载下的可用性”：包括网页首字节时间（TTFB）、4K 视频持续码率、语音会议抖动与连续数小时长连接是否断流，而不仅仅是跑一次 Speedtest 峰值。
+        </p>
+      </div>
+
+      <div class="prose">
+        <h2>一、为什么峰值测速快，实际使用仍可能卡顿？</h2>
+        <p>
+          许多用户在测速软件中看到 300 Mbps 的多线程峰值，但打开网页或看视频依然转圈。常见原因包括：DNS 解析缓慢、单线程连接受限、节点存在 2% 以上丢包导致 TCP 频繁重传，或晚高峰入口队列抖动过大。
+        </p>
+
+        <h2>二、TIZICE 梯子实测的四项核心维度</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>实测维度</th>
+                <th>关注指标</th>
+                <th>对应日常体验</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>吞吐能力</td>
+                <td>单线程/多线程下载与上传</td>
+                <td>4K/8K 视频缓冲、大文件下载、云盘同步</td>
+              </tr>
+              <tr>
+                <td>响应速度</td>
+                <td>TCP 握手延迟、URL TTFB</td>
+                <td>网页点击响应、AI 对话首字输出速度</td>
+              </tr>
+              <tr>
+                <td>链路稳定</td>
+                <td>抖动（Jitter）、丢包率、断流次数</td>
+                <td>视频会议、SSH 终端、在线协作文档</td>
+              </tr>
+              <tr>
+                <td>时段一致</td>
+                <td>平峰 vs 晚高峰衰减比例</td>
+                <td>晚上 8 点至 11 点是否依然可用</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>三、延伸阅读</h2>
+        <ul>
+          <li><a href="/guides/complete-ladder-speed-test-guide/">梯子测速完整指南：测试方法、速度和结果分析</a></li>
+          <li><a href="/guides/how-to-test-airport-stability/">机场稳定性应该如何测试？</a></li>
+          <li><a href="/methodology/">查看 TIZICE 完整测试方法声明</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

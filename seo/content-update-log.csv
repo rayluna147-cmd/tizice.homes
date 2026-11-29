@@ -1,0 +1,4 @@
+date,url,change_type,reason,data_source,editor
+2026-11-29,/,INITIAL_PUBLISH,TIZICE 站点首次建站发布,编辑部原创架构与方法论,TIZICE Editorial Team
+2026-11-29,/guides/,INITIAL_PUBLISH,发布首批20篇核心技术与测速方法文章,技术规范与公开网络协议文档,TIZICE Editorial Team
+2026-11-29,/methodology/,INITIAL_PUBLISH,公开测试方法、环境声明与五类信息来源标准,TIZICE 独立测试规范 v1.0,TIZICE Editorial Team

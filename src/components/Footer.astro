@@ -1,0 +1,58 @@
+---
+import Logo from './Logo.astro';
+import { SITE } from '../utils/site';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <Logo />
+        <p style="margin: 0.85rem 0 0.5rem; font-size: 0.92rem; color: var(--tizi-muted); max-width: 36ch;">
+          {SITE.slogan} 专注梯子测速、机场实测、网络性能研究、线路分析与客户端兼容性评估。
+        </p>
+        <p class="meta-mono" style="margin: 0;">{SITE.subtitle}</p>
+      </div>
+
+      <div>
+        <h2 class="footer-title">核心专题</h2>
+        <ul class="footer-links">
+          <li><a href="/speed-test/">测速指南</a></li>
+          <li><a href="/speed/">速度与稳定性</a></li>
+          <li><a href="/routes/">线路类型分析</a></li>
+          <li><a href="/ip/">IP 与 ASN 核验</a></li>
+          <li><a href="/clients/">客户端兼容</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-title">资料与报告</h2>
+        <ul class="footer-links">
+          <li><a href="/reports/">测试报告库</a></li>
+          <li><a href="/brands/">机场品牌档案</a></li>
+          <li><a href="/guides/">全部深度文章</a></li>
+          <li><a href="/rss.xml">RSS 订阅</a></li>
+          <li><a href="/sitemap/">网站地图</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-title">透明与政策</h2>
+        <ul class="footer-links">
+          <li><a href="/methodology/">测试方法</a></li>
+          <li><a href="/editorial-policy/">编辑原则</a></li>
+          <li><a href="/disclosure/">推广披露</a></li>
+          <li><a href="/about/">关于我们</a></li>
+          <li><a href="/privacy/">隐私政策</a></li>
+          <li><a href="/terms/">使用条款</a></li>
+          <li><a href="/contact/">联系与纠错</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} {SITE.brand}｜{SITE.brandZh} ({SITE.url})</span>
+      <span>静态 HTML 优先 · 明确区分独立实测与服务商公开资料</span>
+    </div>
+  </div>
+</footer>

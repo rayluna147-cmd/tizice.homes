@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '隐私政策', href: '/privacy/' },
+];
+---
+
+<BaseLayout
+  title="隐私政策 - TIZICE"
+  description="TIZICE（tizice.homes）隐私政策：静态站点不要求注册登录，不收集用户代理订阅链接或个人敏感信息。"
+  pathname="/privacy/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container article-container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">PRIVACY POLICY</p>
+      <h1>隐私政策</h1>
+      <div class="prose">
+        <p>TIZICE（tizice.homes）采用静态 HTML 优先架构，浏览本站内容无需注册、登录或提交个人身份信息。</p>
+        <h2>我们不收集的信息</h2>
+        <ul>
+          <li>不收集用户的机场订阅链接、节点配置、账号或密码。</li>
+          <li>不运行任何要求用户输入个人敏感信息的后台脚本。</li>
+        </ul>
+        <h2>站内搜索与基础设施日志</h2>
+        <p>
+          本站搜索由 Pagefind 在浏览器本地加载静态索引执行，搜索关键词不会上传至第三方广告网络。网站托管于 Cloudflare Pages，基础访问日志遵循 Cloudflare 标准网络安全与隐私规范。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

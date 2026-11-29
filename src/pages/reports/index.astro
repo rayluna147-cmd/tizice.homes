@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getPublishedReports, REPORT_FIELD_SPEC } from '../../data/reports';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const reports = getPublishedReports();
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '测试报告', href: '/reports/' },
+];
+---
+
+<BaseLayout
+  title="机场测试报告库：独立实测、历史趋势与可比条件 - TIZICE"
+  description="TIZICE 机场测试报告库，公开每份报告的测试地区、运营商、客户端版本、协议、速度、延迟、抖动、丢包率与测试限制。"
+  pathname="/reports/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">TEST REPORTS DATABASE</p>
+      <h1>机场测试报告库</h1>
+      <p class="lead">
+        TIZICE 是独立内容与测试报告平台，不假装静态网页具备实时网络测速能力。每一份公开报告均须完整记录环境参数与测试限制，仅在满足可比条件时进行横向排名。
+      </p>
+
+      <div class="hero-actions" style="margin-bottom: 2.5rem;">
+        <a href="/reports/latest/" class="btn btn-secondary">最新报告</a>
+        <a href="/reports/brand/" class="btn btn-secondary">按品牌查看</a>
+        <a href="/reports/comparison/" class="btn btn-secondary">可比条件对比</a>
+        <a href="/reports/history/" class="btn btn-secondary">历史测试归档</a>
+      </div>
+
+      {reports.length === 0 ? (
+        <div class="answer-box">
+          <p class="answer-box-title">当前数据状态</p>
+          <p style="margin: 0;">
+            <strong>暂无公开实测记录。</strong> 严禁编造测速结果或将服务商宣传截图作为本站实测发布。待完成真实网络环境下的多时段采样并经审核后，报告将自动展示于此并同步进入 Sitemap。
+          </p>
+        </div>
+      ) : null}
+
+      <h2>实测报告标准字段规范</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>字段名</th>
+              <th>中文名称</th>
+              <th>记录要求</th>
+            </tr>
+          </thead>
+          <tbody>
+            {REPORT_FIELD_SPEC.map((item) => (
+              <tr>
+                <td class="meta-mono">{item.field}</td>
+                <td><strong>{item.label}</strong></td>
+                <td>{item.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

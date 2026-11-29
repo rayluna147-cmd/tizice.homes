@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SOURCE_TYPE_LABELS } from '../../utils/site';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '编辑原则', href: '/editorial-policy/' },
+];
+---
+
+<BaseLayout
+  title="编辑原则、信息来源分级与纠错机制 - TIZICE"
+  description="了解 TIZICE 的内容审核流程、五类信息来源区分标准、Freshness 真实更新机制以及纠错反馈通道。"
+  pathname="/editorial-policy/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container article-container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">EDITORIAL POLICY</p>
+      <h1>编辑原则与内容可信度体系</h1>
+
+      <div class="prose">
+        <h2>一、五类信息来源严格区分</h2>
+        <p>我们在每篇文章、品牌档案与测试报告中明确标注信息来源，绝不将服务商宣传文案写成本站独立实测：</p>
+        <ul>
+          {Object.entries(SOURCE_TYPE_LABELS).map(([key, label]) => (
+            <li><strong>{label}</strong>（<code>{key}</code>）</li>
+          ))}
+        </ul>
+
+        <h2>二、四阶段内容审核状态</h2>
+        <p>
+          所有内容采用 <code>DRAFT</code> → <code>REVIEW</code> → <code>APPROVED</code> → <code>PUBLISHED</code> 四级状态管理。只有通过核验并标记为 <code>PUBLISHED</code> 的页面才会被公开索引并写入 Sitemap。
+        </p>
+
+        <h2>三、真实更新（Freshness）原则</h2>
+        <p>
+          我们仅在发生实质性变化时更新文章日期与 <code>lastmod</code>，包括：软件版本变化、官方地址变化、实测数据变化、套餐价格变化、技术标准变化或纠错修订。严禁在构建时批量刷新所有文章日期。
+        </p>
+
+        <h2>四、纠错与更正机制</h2>
+        <p>
+          若你发现任何技术表述错误、过时版本信息或失效链接，请通过 <a href="/contact/">联系与纠错页面</a> 反馈。核实后我们将在正文与更新日志中如实记录修订原因。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

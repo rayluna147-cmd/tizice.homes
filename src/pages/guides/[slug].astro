@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getCollection, render } from 'astro:content';
+import { SOURCE_TYPE_LABELS } from '../../utils/site';
+import { buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema } from '../../utils/seo';
+
+export async function getStaticPaths() {
+  const articles = (await getCollection('articles')).filter(
+    (a) => a.data.contentStatus === 'PUBLISHED'
+  );
+  return articles.map((article) => ({
+    params: { slug: article.data.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content, headings } = await render(article);
+
+const allArticles = (await getCollection('articles')).filter(
+  (a) => a.data.contentStatus === 'PUBLISHED' && a.data.slug !== article.data.slug
+);
+
+const relatedArticles =
+  article.data.relatedSlugs.length > 0
+    ? allArticles.filter((a) => article.data.relatedSlugs.includes(a.data.slug))
+    : allArticles.filter((a) => a.data.category === article.data.category).slice(0, 4);
+
+const pathname = `/guides/${article.data.slug}/`;
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '深度文章', href: '/guides/' },
+  { name: article.data.title, href: pathname },
+];
+
+const schemas: Record<string, unknown>[] = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildArticleSchema({
+    title: article.data.title,
+    description: article.data.description,
+    pathname,
+    publishedAt: article.data.publishedAt,
+    updatedAt: article.data.updatedAt,
+  }),
+];
+
+if (article.data.faqs.length > 0) {
+  schemas.push(buildFaqSchema(article.data.faqs));
+}
+---
+
+<BaseLayout
+  title={`${article.data.title} - TIZICE`}
+  description={article.data.description}
+  pathname={pathname}
+  ogType="article"
+  publishedAt={article.data.publishedAt}
+  updatedAt={article.data.updatedAt}
+  schemas={schemas}
+>
+  <article class="section">
+    <div class="container article-container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">{article.data.category} · {SOURCE_TYPE_LABELS[article.data.sourceType]}</p>
+      <h1>{article.data.title}</h1>
+      <p class="meta-mono" style="margin-bottom: 1.5rem;">
+        发布：{article.data.publishedAt} · 更新：{article.data.updatedAt} · 核验：{article.data.lastVerifiedAt}
+      </p>
+
+      <div class="answer-box">
+        <p class="answer-box-title">核心回答</p>
+        <p style="margin: 0;">{article.data.directAnswer}</p>
+      </div>
+
+      {headings.length > 0 && (
+        <nav class="toc-box" aria-label="文章目录">
+          <h2>文章目录</h2>
+          <ul class="toc-list">
+            {headings
+              .filter((h) => h.depth === 2 || h.depth === 3)
+              .map((h) => (
+                <li class={`toc-depth-${h.depth}`}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+          </ul>
+        </nav>
+      )}
+
+      <div class="prose">
+        <Content />
+
+        {article.data.faqs.length > 0 && (
+          <section aria-labelledby="faq-heading">
+            <h2 id="faq-heading">常见问题（FAQ）</h2>
+            {article.data.faqs.map((faq) => (
+              <div style="margin-bottom: 1.25rem;">
+                <h3>{faq.question}</h3>
+                <p>{faq.answer}</p>
+              </div>
+            ))}
+          </section>
+        )}
+
+        <section aria-labelledby="sources-heading">
+          <h2 id="sources-heading">资料来源与编辑说明</h2>
+          <ul>
+            {article.data.sources.map((src) => <li>{src}</li>)}
+          </ul>
+          <p class="meta-mono">
+            信息分类：{SOURCE_TYPE_LABELS[article.data.sourceType]} · 审核状态：{article.data.contentStatus} · <a href="/editorial-policy/">查看编辑原则</a>
+          </p>
+        </section>
+      </div>
+
+      {relatedArticles.length > 0 && (
+        <aside style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--tizi-border);">
+          <h2>相关阅读</h2>
+          <ul class="editorial-list">
+            {relatedArticles.map((rel) => (
+              <li class="editorial-list-item">
+                <a href={`/guides/${rel.data.slug}/`}>{rel.data.title}</a>
+                <span class="tag">{rel.data.category}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </div>
+  </article>
+</BaseLayout>

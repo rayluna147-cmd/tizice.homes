@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { getPublishedBrands } from '../../../data/brands';
+import { getReportsByBrand } from '../../../data/reports';
+import { buildBreadcrumbSchema } from '../../../utils/seo';
+
+export function getStaticPaths() {
+  return getPublishedBrands().map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const reports = getReportsByBrand(brand.slug);
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '品牌档案', href: '/brands/' },
+  { name: brand.name, href: `/brands/${brand.slug}/` },
+  { name: '测试报告', href: `/brands/${brand.slug}/reports/` },
+];
+---
+
+<BaseLayout
+  title={`${brand.name} 历史测试报告与晚高峰实测 - TIZICE`}
+  description={`汇总 ${brand.name} 在不同日期、地区与运营商下的独立测速报告与稳定性追踪。`}
+  pathname={`/brands/${brand.slug}/reports/`}
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container article-container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">BRAND TEST REPORTS</p>
+      <h1>{brand.name} 测试报告归档</h1>
+      {reports.length === 0 ? (
+        <div class="editorial-block">
+          <h3>暂无公开实测记录</h3>
+          <p>当前尚未录入 {brand.name} 的独立实测报告。</p>
+        </div>
+      ) : null}
+    </div>
+  </section>
+</BaseLayout>

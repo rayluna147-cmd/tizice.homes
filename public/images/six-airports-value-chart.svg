@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500">
+  <rect width="960" height="500" fill="#F6F6F1"/>
+  <rect x="24" y="24" width="912" height="452" rx="6" fill="#FFFFFF" stroke="#E7E8E1" stroke-width="1.5"/>
+
+  <text x="56" y="68" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="2" fill="#778168">TIZICE · 套餐性价比实算对比（2026-11-29 核对）</text>
+  <text x="56" y="102" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#242720">六大机场月流量配额与折前单 GB 成本对比</text>
+  <text x="56" y="128" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#74776E">依据站长核对折前月付价格与流量计算，叠加优惠码后实际成本更低（非速度实测图）</text>
+
+  <!-- Row 1: 光年梯 120G -->
+  <text x="56" y="182" font-family="Noto Sans SC, sans-serif" font-size="16" font-weight="600" fill="#242720">#1 光年梯</text>
+  <rect x="190" y="164" width="540" height="24" rx="3" fill="#778168"/>
+  <text x="744" y="182" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#242720">120G · ¥18 (¥0.15/G)</text>
+
+  <!-- Row 2: 极连云 100G -->
+  <text x="56" y="232" font-family="Noto Sans SC, sans-serif" font-size="16" font-weight="600" fill="#242720">#2 极连云</text>
+  <rect x="190" y="214" width="450" height="24" rx="3" fill="#8E987F"/>
+  <text x="654" y="232" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#242720">100G · ¥18 (¥0.18/G)</text>
+
+  <!-- Row 3: 快狸 50G -->
+  <text x="56" y="282" font-family="Noto Sans SC, sans-serif" font-size="16" font-weight="600" fill="#242720">#3 快狸</text>
+  <rect x="190" y="264" width="225" height="24" rx="3" fill="#B5BCB0"/>
+  <text x="429" y="282" font-family="IBM Plex Mono, monospace" font-size="14" fill="#242720">50G · ¥15 (¥0.30/G)</text>
+
+  <!-- Row 4: 速界 50G -->
+  <text x="56" y="332" font-family="Noto Sans SC, sans-serif" font-size="16" font-weight="600" fill="#242720">#4 速界</text>
+  <rect x="190" y="314" width="225" height="24" rx="3" fill="#B5BCB0"/>
+  <text x="429" y="332" font-family="IBM Plex Mono, monospace" font-size="14" fill="#242720">50G · ¥15 (¥0.30/G)</text>
+
+  <!-- Row 5: 边缘节点 100G -->
+  <text x="56" y="382" font-family="Noto Sans SC, sans-serif" font-size="16" font-weight="600" fill="#242720">#5 边缘节点</text>
+  <rect x="190" y="364" width="450" height="24" rx="3" fill="#A3AA9B"/>
+  <text x="654" y="382" font-family="IBM Plex Mono, monospace" font-size="14" fill="#242720">100G · ¥25 (¥0.25/G)</text>
+
+  <!-- Row 6: 可信云 60G -->
+  <text x="56" y="432" font-family="Noto Sans SC, sans-serif" font-size="16" font-weight="600" fill="#242720">#6 可信云</text>
+  <rect x="190" y="414" width="270" height="24" rx="3" fill="#C4C9BF"/>
+  <text x="474" y="432" font-family="IBM Plex Mono, monospace" font-size="14" fill="#242720">60G · ¥15 (¥0.25/G)</text>
+
+  <line x1="56" y1="454" x2="904" y2="454" stroke="#E7E8E1" stroke-width="1"/>
+  <text x="56" y="468" font-family="IBM Plex Mono, monospace" font-size="11" fill="#74776E">Source: TIZICE (https://tizice.homes) · 数据口径：折前基础月付套餐，不含虚假测速数据</text>
+</svg>

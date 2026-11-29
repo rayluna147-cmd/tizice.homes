@@ -1,0 +1,4 @@
+competitor_category,observed_pattern,strengths,weaknesses,missing_elements,tizice_differentiation,verification_status
+GitHub开源测速与推荐仓库,集中展示订阅测速图与套餐清单,更新较频繁，社区关注度高,缺少结构化检索、测试环境说明不统一、推广与实测边界模糊,缺少历史可比记录、缺少客户端与线路系统化科普,独立域名品牌站 + 结构化数据库 + 严格信息来源分级,OBSERVED_GENERAL_WEB_PENDING_BING
+Telegram测速频道,定时脚本跑测速并发布图片,时效性强、直观展示节点吞吐量,搜索引擎难以索引、图片文字不可检索、缺少文字解读与测试限制说明,无长期归档URL、无方法论与故障排查指南,静态HTML优先 + 完整中文深度解读 + 可追溯报告归档,OBSERVED_GENERAL_WEB_PENDING_BING
+独立博客与导航站,发布机场推荐榜单与单篇评测,具备一定长尾词覆盖与图文介绍,大量页面仅简单复述官方宣传、缺少晚高峰实测与可验证依据,缺少编辑政策、推广披露、纠错机制与可比条件说明,Editorial Policy + Disclosure + Methodology 三位一体可信度体系,OBSERVED_GENERAL_WEB_PENDING_BING

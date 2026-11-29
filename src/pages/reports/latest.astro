@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getPublishedReports } from '../../data/reports';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const reports = getPublishedReports();
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '测试报告', href: '/reports/' },
+  { name: '最新报告', href: '/reports/latest/' },
+];
+---
+
+<BaseLayout
+  title="最新机场测试报告：近期独立实测记录 - TIZICE"
+  description="按测试日期倒序展示 TIZICE 最新审核通过的机场独立实测报告，包含测试环境、晚高峰速度、延迟与丢包率。"
+  pathname="/reports/latest/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container article-container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">REPORTS / LATEST</p>
+      <h1>最新机场测试报告</h1>
+      {reports.length === 0 ? (
+        <div class="editorial-block">
+          <h3>暂无公开实测记录</h3>
+          <p>
+            目前尚未录入经人工独立采样核验的测试报告。你可以先阅读 <a href="/methodology/">测试方法说明</a> 或 <a href="/guides/how-to-build-credible-speed-report/">如何制作一份可信的机场测速报告</a>。
+          </p>
+        </div>
+      ) : null}
+    </div>
+  </section>
+</BaseLayout>

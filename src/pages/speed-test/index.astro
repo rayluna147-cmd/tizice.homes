@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getCollection } from 'astro:content';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '测速指南', href: '/speed-test/' },
+];
+
+const articles = (await getCollection('articles'))
+  .filter((a) => a.data.contentStatus === 'PUBLISHED' && (a.data.category === '测速' || a.data.category === '可信度'));
+---
+
+<BaseLayout
+  title="梯子测速指南：测试方法、速度指标与结果分析 - TIZICE"
+  description="系统介绍梯子测速的标准流程、本地宽带基线核对、单线程与多线程吞吐量测试、延迟与抖动解读以及常见测速误区。"
+  pathname="/speed-test/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">SPEED TEST HUB</p>
+      <h1>梯子测速指南：建立可复现的网络性能测试流程</h1>
+      <div class="answer-box">
+        <p class="answer-box-title">直接结论</p>
+        <p style="margin: 0;">
+          一次有参考价值的梯子测速，必须先记录本地裸连宽带基线，再在固定设备与客户端下，分别于平峰与晚高峰测试单线程下载、上传、TCP/HTTP 延迟、抖动与丢包率，并注明测试地区与运营商。
+        </p>
+      </div>
+
+      <div class="two-col" style="margin: 2rem 0;">
+        <div class="editorial-block">
+          <h3><a href="/airport-speed-test/">机场测速专题 →</a></h3>
+          <p>聚焦机场节点批量测速、晚高峰承载能力与不同线路架构的实测差异。</p>
+        </div>
+        <div class="editorial-block">
+          <h3><a href="/ladder-speed-test/">梯子实测专题 →</a></h3>
+          <p>从日常浏览、4K 视频、远程办公与长连接稳定性角度评估梯子真实表现。</p>
+        </div>
+      </div>
+
+      <h2>测速核心指南文章</h2>
+      <ul class="editorial-list">
+        {articles.map((article) => (
+          <li class="editorial-list-item">
+            <a href={`/guides/${article.data.slug}/`}>{article.data.title}</a>
+            <span class="meta-mono">{article.data.updatedAt}</span>
+            <p class="editorial-list-desc">{article.data.directAnswer}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

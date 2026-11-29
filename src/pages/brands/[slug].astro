@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getPublishedBrands, generateBrandKeywordSuggestions } from '../../data/brands';
+import { getReportsByBrand } from '../../data/reports';
+import { SOURCE_TYPE_LABELS } from '../../utils/site';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+export function getStaticPaths() {
+  return getPublishedBrands().map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const reports = getReportsByBrand(brand.slug);
+const keywordSuggestions = generateBrandKeywordSuggestions(brand.name);
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '品牌档案', href: '/brands/' },
+  { name: brand.name, href: `/brands/${brand.slug}/` },
+];
+---
+
+<BaseLayout
+  title={`${brand.name} 品牌档案：线路、套餐、兼容与实测记录 - TIZICE`}
+  description={brand.summary}
+  pathname={`/brands/${brand.slug}/`}
+  updatedAt={brand.lastVerifiedAt ?? undefined}
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container article-container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">BRAND PROFILE · 综合排序第 #{brand.rank} 名</p>
+      <h1>{brand.name}（{brand.englishName}）</h1>
+      <p class="lead">{brand.summary}</p>
+
+      <div class="hero-actions" style="margin-bottom: 1.75rem;">
+        {brand.affiliateUrl && (
+          <a href={brand.affiliateUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" class="btn btn-primary">
+            前往 {brand.name} 官网 →
+          </a>
+        )}
+        {brand.couponCode && (
+          <span class="btn btn-secondary" style="cursor: default;">
+            优惠码：<code style="font-family: var(--font-mono); font-weight: 600;">{brand.couponCode}</code>
+          </span>
+        )}
+      </div>
+
+      <div class="answer-box">
+        <p class="answer-box-title">排名理由与信息披露</p>
+        <p style="margin: 0 0 0.5rem;">{brand.rankReason}</p>
+        <p style="margin: 0; font-size: 0.88rem; color: var(--tizi-muted);">
+          资料来源：{SOURCE_TYPE_LABELS[brand.dataSource]} · 核验日期：{brand.lastVerifiedAt ?? '待核验'} · 推广关系：{brand.hasAffiliateRelation ? '包含推广链接（详见推广披露）' : '无商业推广关系'}
+        </p>
+      </div>
+
+      <div class="prose">
+        {brand.plans.length > 0 && (
+          <>
+            <h2>套餐与价格参考</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>套餐名称</th>
+                    <th>折前价格</th>
+                    <th>月流量</th>
+                    <th>折合单价</th>
+                    <th>备注</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {brand.plans.map((p) => (
+                    <tr>
+                      <td><strong>{p.name}</strong></td>
+                      <td class="meta-mono">{p.priceText}</td>
+                      <td class="meta-mono">{p.trafficText}</td>
+                      <td class="meta-mono">{p.unitCostText ?? '-'}</td>
+                      <td>{p.notes ?? '-'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+
+        <h2>技术规格与兼容</h2>
+        <ul>
+          <li><strong>线路类型</strong>：{brand.routeTypes.join(' / ')}</li>
+          <li><strong>IP 类型</strong>：{brand.ipTypes.join(' / ')}</li>
+          <li><strong>支持协议</strong>：{brand.protocols.join(' / ')}</li>
+          <li><strong>客户端兼容</strong>：{brand.clientCompatibility.join(' / ')}</li>
+        </ul>
+
+        <h2>优势与不足</h2>
+        <ul>
+          {brand.pros.map((p) => <li><strong>优势</strong>：{p}</li>)}
+          {brand.cons.map((c) => <li><strong>不足</strong>：{c}</li>)}
+        </ul>
+
+        <h2>关联测试报告</h2>
+        {reports.length > 0 ? (
+          <p><a href={`/brands/${brand.slug}/reports/`}>查看 {brand.name} 全部 {reports.length} 份测试报告 →</a></p>
+        ) : (
+          <p>暂无公开实测记录。</p>
+        )}
+
+        <h2>相关研究关键词建议</h2>
+        <p class="meta-mono">{keywordSuggestions.join(' · ')}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

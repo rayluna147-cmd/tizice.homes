@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getCollection } from 'astro:content';
+import { SPEED_TOPICS, ROUTE_TOPICS, IP_TOPICS } from '../../data/topics';
+import { CLIENTS_DATA, PLATFORM_GUIDES } from '../../data/clients';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const articles = (await getCollection('articles')).filter((a) => a.data.contentStatus === 'PUBLISHED');
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '网站地图', href: '/sitemap/' },
+];
+---
+
+<BaseLayout
+  title="网站地图（HTML Sitemap） - TIZICE"
+  description="TIZICE 全站公开页面索引，包含核心测速专题、速度与稳定性、线路与 IP、客户端百科、测试报告库、品牌档案与全部深度文章。"
+  pathname="/sitemap/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">HTML SITEMAP</p>
+      <h1>网站地图</h1>
+      <p class="lead">
+        查看全站公开结构，或访问面向搜索引擎的 <a href="/sitemap-index.xml">XML Sitemap</a> 与 <a href="/rss.xml">RSS Feed</a>。
+      </p>
+
+      <div class="two-col">
+        <div>
+          <h2>核心入口与测试报告</h2>
+          <ul class="footer-links">
+            <li><a href="/">首页</a></li>
+            <li><a href="/speed-test/">梯子测速指南</a></li>
+            <li><a href="/airport-speed-test/">机场测速专题</a></li>
+            <li><a href="/ladder-speed-test/">梯子实测专题</a></li>
+            <li><a href="/reports/">测试报告库</a></li>
+            <li><a href="/reports/latest/">最新测试报告</a></li>
+            <li><a href="/reports/brand/">按品牌查看报告</a></li>
+            <li><a href="/reports/comparison/">可比条件测试对比</a></li>
+            <li><a href="/reports/history/">历史测试归档</a></li>
+            <li><a href="/brands/">机场品牌档案库</a></li>
+          </ul>
+
+          <h2 style="margin-top: 2rem;">速度、线路与 IP 专题</h2>
+          <ul class="footer-links">
+            <li><a href="/speed/">速度与稳定性总览</a></li>
+            {SPEED_TOPICS.map((t) => <li><a href={`/speed/${t.slug}/`}>{t.h1}</a></li>)}
+            <li><a href="/routes/">线路类型总览</a></li>
+            {ROUTE_TOPICS.map((t) => <li><a href={`/routes/${t.slug}/`}>{t.h1}</a></li>)}
+            <li><a href="/ip/">IP 与 ASN 总览</a></li>
+            {IP_TOPICS.map((t) => <li><a href={`/ip/${t.slug}/`}>{t.h1}</a></li>)}
+          </ul>
+        </div>
+
+        <div>
+          <h2>客户端与平台指南</h2>
+          <ul class="footer-links">
+            <li><a href="/clients/">客户端总览</a></li>
+            {PLATFORM_GUIDES.map((p) => <li><a href={`/clients/${p.slug}/`}>{p.name}</a></li>)}
+            {CLIENTS_DATA.map((c) => <li><a href={`/clients/${c.slug}/`}>{c.name}</a></li>)}
+          </ul>
+
+          <h2 style="margin-top: 2rem;">全部深度文章（{articles.length} 篇）</h2>
+          <ul class="footer-links">
+            {articles.map((a) => <li><a href={`/guides/${a.data.slug}/`}>{a.data.title}</a></li>)}
+          </ul>
+
+          <h2 style="margin-top: 2rem;">政策与透明文档</h2>
+          <ul class="footer-links">
+            <li><a href="/methodology/">测试方法</a></li>
+            <li><a href="/editorial-policy/">编辑原则</a></li>
+            <li><a href="/disclosure/">推广披露</a></li>
+            <li><a href="/about/">关于我们</a></li>
+            <li><a href="/privacy/">隐私政策</a></li>
+            <li><a href="/terms/">使用条款</a></li>
+            <li><a href="/contact/">联系与纠错</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

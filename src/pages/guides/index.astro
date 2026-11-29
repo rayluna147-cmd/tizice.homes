@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getCollection } from 'astro:content';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const articles = (await getCollection('articles'))
+  .filter((a) => a.data.contentStatus === 'PUBLISHED')
+  .sort((a, b) => a.data.category.localeCompare(b.data.category, 'zh-CN'));
+
+const categories = ['测速', '稳定性', '线路', 'IP', '客户端', '可信度'] as const;
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '全部文章', href: '/guides/' },
+];
+---
+
+<BaseLayout
+  title="梯子测速与网络性能深度指南库（20 篇核心文章） - TIZICE"
+  description="TIZICE 原创中文技术文章库，覆盖梯子测速方法、机场稳定性与晚高峰诊断、中转与专线线路分析、原生与住宅 IP 核验以及主流客户端兼容指南。"
+  pathname="/guides/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">KNOWLEDGE BASE</p>
+      <h1>深度指南与技术文章</h1>
+      <p class="lead">
+        每篇文章均针对独立搜索意图编写，开头提供直接结论，附带清晰目录、对比表格、FAQ 与可核验参考来源。
+      </p>
+
+      {categories.map((cat) => {
+        const list = articles.filter((a) => a.data.category === cat);
+        if (list.length === 0) return null;
+        return (
+          <div style="margin-top: 2.5rem;">
+            <h2>{cat}专题（{list.length} 篇）</h2>
+            <ul class="editorial-list">
+              {list.map((article) => (
+                <li class="editorial-list-item">
+                  <a href={`/guides/${article.data.slug}/`}>{article.data.title}</a>
+                  <span class="meta-mono">{article.data.updatedAt}</span>
+                  <p class="editorial-list-desc">{article.data.directAnswer}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

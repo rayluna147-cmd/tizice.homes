@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { CLIENTS_DATA, PLATFORM_GUIDES, getClientBySlug } from '../../data/clients';
+import { buildBreadcrumbSchema, buildSoftwareSchema } from '../../utils/seo';
+
+export function getStaticPaths() {
+  const clientPaths = CLIENTS_DATA.map((client) => ({
+    params: { slug: client.slug },
+    props: { kind: 'client' as const, client, platform: null },
+  }));
+  const platformPaths = PLATFORM_GUIDES.map((platform) => ({
+    params: { slug: platform.slug },
+    props: { kind: 'platform' as const, client: null, platform },
+  }));
+  return [...clientPaths, ...platformPaths];
+}
+
+const { kind, client, platform } = Astro.props;
+
+const title =
+  kind === 'client' && client
+    ? `${client.name} 兼容性与测速指南 - TIZICE`
+    : `${platform!.name} 推荐与兼容性对比 - TIZICE`;
+
+const description =
+  kind === 'client' && client
+    ? `${client.summary} 支持平台：${client.platforms.join('、')}；协议：${client.protocols.join('、')}。`
+    : platform!.summary;
+
+const pathname = `/clients/${Astro.params.slug}/`;
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '客户端', href: '/clients/' },
+  { name: kind === 'client' ? client!.name : platform!.name, href: pathname },
+];
+
+const schemas: Record<string, unknown>[] = [buildBreadcrumbSchema(breadcrumbs)];
+if (kind === 'client' && client) {
+  schemas.push(
+    buildSoftwareSchema({
+      name: client.name,
+      description: client.summary,
+      operatingSystem: client.platforms.join(', '),
+      pathname,
+    })
+  );
+}
+---
+
+<BaseLayout title={title} description={description} pathname={pathname} schemas={schemas}>
+  <section class="section">
+    <div class="container article-container">
+      <Breadcrumbs items={breadcrumbs} />
+      {kind === 'client' && client ? (
+        <>
+          <p class="eyebrow">CLIENT PROFILE</p>
+          <h1>{client.name}：协议兼容性与测速注意事项</h1>
+          <div class="answer-box">
+            <p class="answer-box-title">概览</p>
+            <p style="margin: 0;">{client.summary}</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>支持平台</th><td>{client.platforms.join(' / ')}</td></tr>
+                <tr><th>底层内核</th><td class="meta-mono">{client.core}</td></tr>
+                <tr><th>授权方式</th><td>{client.license}</td></tr>
+                <tr><th>支持协议</th><td>{client.protocols.join(', ')}</td></tr>
+                <tr><th>最后核验</th><td class="meta-mono">{client.updatedAt}</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose">
+            <h2>主要优势</h2>
+            <ul>
+              {client.strengths.map((s) => <li>{s}</li>)}
+            </ul>
+
+            <h2>已知限制与注意事项</h2>
+            <ul>
+              {client.limitations.map((l) => <li>{l}</li>)}
+            </ul>
+
+            <h2>测速口径与实测建议</h2>
+            <p>{client.speedTestNotes}</p>
+          </div>
+        </>
+      ) : (
+        <>
+          <p class="eyebrow">PLATFORM GUIDE</p>
+          <h1>{platform!.name}选型与兼容性指南</h1>
+          <div class="answer-box">
+            <p class="answer-box-title">选型建议</p>
+            <p style="margin: 0;">{platform!.summary}</p>
+          </div>
+
+          <h2>适配该平台的主流客户端</h2>
+          <ul class="editorial-list">
+            {platform!.clients.map((slug) => {
+              const c = getClientBySlug(slug);
+              if (!c) return null;
+              return (
+                <li class="editorial-list-item">
+                  <a href={`/clients/${c.slug}/`}>{c.name}</a>
+                  <span class="meta-mono">{c.core}</span>
+                  <p class="editorial-list-desc">{c.summary}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>

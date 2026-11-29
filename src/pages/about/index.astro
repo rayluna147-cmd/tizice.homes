@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../utils/site';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '关于我们', href: '/about/' },
+];
+---
+
+<BaseLayout
+  title="关于 TIZICE｜梯子测评（tizice.homes） - TIZICE"
+  description="了解 TIZICE 梯子测评的品牌定位、核心研究方向与长期内容理念：选择之前，先了解真实表现。"
+  pathname="/about/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container article-container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">ABOUT TIZICE</p>
+      <h1>关于 {SITE.brand}｜{SITE.brandZh}</h1>
+      <p class="lead">{SITE.slogan}</p>
+
+      <div class="prose">
+        <p>
+          <strong>TIZICE（tizice.homes）</strong>是一个面向中文用户的独立网络性能研究与机场测评平台，专注于梯子测速方法、机场稳定性研究、跨境线路架构分析、IP/ASN 核验以及主流代理客户端兼容性指南。
+        </p>
+        <p>
+          我们创立 TIZICE 的初衷很简单：中文互联网上关于梯子测速与机场评测的信息长期充斥着缺乏测试环境的单次峰值截图、未经核实的宣传话术以及真假难辨的推广榜单。我们希望通过清晰的方法论、结构化数据库和严格的信息来源分级，让用户在做出选择之前，先看到真实、克制、可核验的参考信息。
+        </p>
+        <h2>相关透明文档</h2>
+        <ul>
+          <li><a href="/methodology/">测试方法与环境声明</a></li>
+          <li><a href="/editorial-policy/">编辑原则与审核流程</a></li>
+          <li><a href="/disclosure/">商业推广披露</a></li>
+          <li><a href="/contact/">联系与纠错</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

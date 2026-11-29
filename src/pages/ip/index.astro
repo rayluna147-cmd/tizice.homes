@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { IP_TOPICS } from '../../data/topics';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: 'IP 与 ASN', href: '/ip/' },
+];
+---
+
+<BaseLayout
+  title="IP 与 ASN 专题：原生 IP、家宽 IP、住宅 IP 与 ASN 核验 - TIZICE"
+  description="客观解析原生 IP、家宽 IP、住宅 IP 与机房 IP 的区别，说明如何通过 ASN 与 RDAP 记录进行交叉核验，避免被单一地理库误导。"
+  pathname="/ip/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">IP &amp; ASN ANALYSIS</p>
+      <h1>IP 与 ASN 核验专题</h1>
+      <p class="lead">
+        不得仅凭地理位置数据库就认定某个 IP 一定属于真实住宅宽带。本专题梳理原生 IP、家宽 IP、住宅 IP 与 ASN 查询的客观核验方法。
+      </p>
+      <ul class="editorial-list">
+        {IP_TOPICS.map((topic) => (
+          <li class="editorial-list-item">
+            <a href={`/ip/${topic.slug}/`}>{topic.h1}</a>
+            <span class="meta-mono">/ip/{topic.slug}/</span>
+            <p class="editorial-list-desc">{topic.directAnswer}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { REPORT_FIELD_SPEC } from '../../data/reports';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '测试方法', href: '/methodology/' },
+];
+---
+
+<BaseLayout
+  title="测试方法与环境声明标准 - TIZICE"
+  description="公开 TIZICE 的梯子测速与机场实测方法论，涵盖测试环境控制、本地宽带基线、平峰与晚高峰采样、可比条件及数据安全原则。"
+  pathname="/methodology/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container article-container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">METHODOLOGY</p>
+      <h1>TIZICE 测试方法与环境声明标准</h1>
+      <div class="answer-box">
+        <p class="answer-box-title">核心原则</p>
+        <p style="margin: 0;">
+          任何网络测速结果都只对特定的测试时间、地点、本地运营商、设备与客户端版本有效。TIZICE 拒绝发布脱离测试环境的孤立截图，也绝不假装静态网页具备实时测速能力。
+        </p>
+      </div>
+
+      <div class="prose">
+        <h2>一、测试前环境准备</h2>
+        <ol>
+          <li><strong>优先使用有线千兆连接</strong>：排除 Wi-Fi 信号波动、信道干扰与路由器无线瓶颈。</li>
+          <li><strong>记录本地裸连基线</strong>：在未开启任何代理的情况下，记录本地宽带下行、上行带宽与本地运营商延迟。</li>
+          <li><strong>固定客户端与内核版本</strong>：同一批次对比必须使用相同版本的 Mihomo、sing-box 或 Xray-core，并注明系统代理或 TUN 模式。</li>
+          <li><strong>关闭后台占用</strong>：测试期间暂停云盘同步、系统更新与 P2P 下载。</li>
+        </ol>
+
+        <h2>二、多时段与多维度采样</h2>
+        <p>
+          单次白天测速无法反映真实承载能力。标准实测要求同时覆盖平峰时段（10:00–16:00）与晚高峰时段（20:00–23:00），每次测试记录：单线程/多线程下载速度、上传速度、TCP/HTTP 往返延迟、抖动均值、丢包率与连接成功率。
+        </p>
+
+        <h2>三、可比条件与排名约束</h2>
+        <p>
+          只有在同一测试地区、同一本地运营商、相同时间窗口和一致测速口径下产生的记录，才允许生成横向对比排名。若条件不一致，仅以独立测试档案呈现，绝不强行评出“第一名”。
+        </p>
+
+        <h2>四、安全与隐私脱敏</h2>
+        <p>
+          所有公开发布的测试报告、日志与截图在发布前必须经过脱敏检查，严禁泄露机场订阅链接、用户账号、密码、UUID 或访问令牌。
+        </p>
+
+        <h2>五、报告必含字段</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>字段</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              {REPORT_FIELD_SPEC.map((f) => (
+                <tr>
+                  <td><strong>{f.label}</strong></td>
+                  <td>{f.desc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

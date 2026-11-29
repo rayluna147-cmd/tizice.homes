@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SPEED_TOPICS } from '../../data/topics';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', href: '/' },
+  { name: '速度与稳定性', href: '/speed/' },
+];
+---
+
+<BaseLayout
+  title="速度、延迟与稳定性专题：下载、上传、Ping、抖动与晚高峰 - TIZICE"
+  description="系统梳理机场与梯子性能测试的核心技术指标：下载速度、上传速度、Ping/RTT 延迟、网络抖动、丢包率、稳定性与晚高峰表现。"
+  pathname="/speed/"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow">SPEED &amp; STABILITY</p>
+      <h1>速度、延迟与稳定性专题</h1>
+      <p class="lead">
+        带宽峰值只是网络表现的一个侧面。本专题拆解七项核心网络指标，帮助你在看懂测速报告的同时，准确识别晚高峰降速与隐性卡顿。
+      </p>
+      <ul class="editorial-list">
+        {SPEED_TOPICS.map((topic) => (
+          <li class="editorial-list-item">
+            <a href={`/speed/${topic.slug}/`}>{topic.h1}</a>
+            <span class="meta-mono">/speed/{topic.slug}/</span>
+            <p class="editorial-list-desc">{topic.directAnswer}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
