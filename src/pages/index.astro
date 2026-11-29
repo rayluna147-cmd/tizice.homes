@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../utils/site';
-import { getFeaturedBrands } from '../data/brands';
+import { getPublishedBrands } from '../data/brands';
 import { CLIENTS_DATA } from '../data/clients';
 import { SPEED_TOPICS, ROUTE_TOPICS, IP_TOPICS } from '../data/topics';
 
@@ -10,7 +10,8 @@ const allArticles = (await getCollection('articles'))
   .filter((a) => a.data.contentStatus === 'PUBLISHED')
   .sort((a, b) => b.data.updatedAt.localeCompare(a.data.updatedAt));
 
-const featuredReview = allArticles.find((a) => a.data.slug === 'six-airports-ranking-and-value-review');
+const brandCount = getPublishedBrands().length;
+
 const tutorialSlugs = [
   'airport-beginner-tutorial-clash-shadowrocket',
   'proxy-protocols-explained-ss-vless-trojan-hysteria2',
@@ -19,9 +20,27 @@ const tutorialSlugs = [
 const tutorialArticles = tutorialSlugs
   .map((slug) => allArticles.find((a) => a.data.slug === slug))
   .filter((a): a is NonNullable<typeof a> => Boolean(a));
-const coreGuides = allArticles.filter((a) => a.data.category === '测速' && a.data.slug !== 'six-airports-ranking-and-value-review').slice(0, 5);
-const latestArticles = allArticles.slice(0, 8);
-const featuredBrands = getFeaturedBrands(6);
+
+const coreGuides = allArticles
+  .filter((a) => !tutorialSlugs.includes(a.data.slug))
+  .slice(0, 10);
+
+const keywordHubs = [
+  { label: '机场排名', href: '/brands/' },
+  { label: '机场使用教程', href: '/guides/airport-beginner-tutorial-clash-shadowrocket/' },
+  { label: '代理协议科普', href: '/guides/proxy-protocols-explained-ss-vless-trojan-hysteria2/' },
+  { label: '机场怎么选防坑', href: '/guides/airport-avoid-scam-and-selection-guide/' },
+  { label: '高性价比综合评测', href: '/guides/six-airports-ranking-and-value-review/' },
+  { label: '梯子测速方法', href: '/speed-test/' },
+  { label: '机场晚高峰速度', href: '/speed/peak-hours/' },
+  { label: '稳定性与丢包率', href: '/speed/stability/' },
+  { label: '中转与直连区别', href: '/routes/comparison/' },
+  { label: 'IPLC / IEPL 专线', href: '/routes/iplc-iepl/' },
+  { label: '原生 IP 与家宽 IP', href: '/ip/native/' },
+  { label: 'Clash Verge Rev', href: '/clients/clash-verge-rev/' },
+  { label: 'Shadowrocket 小火箭', href: '/clients/shadowrocket/' },
+  { label: 'sing-box 内核', href: '/clients/sing-box/' },
+];
 ---
 
 <BaseLayout
@@ -33,73 +52,30 @@ const featuredBrands = getFeaturedBrands(6);
   <section class="hero">
     <div class="container fade-in-hero">
       <p class="eyebrow">{SITE.subtitle}</p>
-      <h1>梯子测评与机场综合排名，先看清性价比再选择。</h1>
+      <h1>梯子测评与机场选购指南，先看懂原理再做决定。</h1>
       <p class="lead">
-        {SITE.slogan} TIZICE 持续核验主流机场的月付价格、流量配额、单 GB 成本与专属优惠码，同时提供线路架构、IP 核验、客户端兼容与自测避坑指南。
+        {SITE.slogan} TIZICE 专注中文原创梯子教程、代理协议科普、线路与 IP 分析、客户端兼容指南，以及持续更新的机场综合排名与套餐核验档案。
       </p>
       <div class="hero-actions">
-        <a href="#ranking" class="btn btn-primary">查看最新机场排名</a>
-        <a href="/guides/six-airports-ranking-and-value-review/" class="btn btn-secondary">阅读综合排名长文</a>
-        <a href="/brands/" class="btn btn-secondary">全部品牌档案</a>
+        <a href="/brands/" class="btn btn-primary">查看机场综合排名（{brandCount} 家）</a>
+        <a href="/guides/airport-beginner-tutorial-clash-shadowrocket/" class="btn btn-secondary">新手从零入门教程</a>
+        <a href="/guides/" class="btn btn-secondary">浏览全部 {allArticles.length} 篇文章</a>
       </div>
     </div>
   </section>
 
-  <!-- 2. 核心商业模块：精选机场综合排名（持续更新） -->
-  <section class="section" id="ranking">
+  <!-- 2. 核心关键词与专题速达 -->
+  <section class="section-compact">
     <div class="container">
-      <div class="section-header">
-        <div>
-          <p class="eyebrow">FEATURED RANKING</p>
-          <h2>精选机场综合排名（持续更新）</h2>
-          <p>按折前月付价格、月流量余量、单 GB 成本与主力/备用定位综合排序，叠加优惠码入手更划算。</p>
-        </div>
-        <a href="/brands/" class="section-more">查看全部品牌档案 →</a>
+      <p class="eyebrow">TOPIC &amp; KEYWORD INDEX</p>
+      <h2 style="margin-bottom: 1rem;">核心关键词与热门专题</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+        {keywordHubs.map((item) => (
+          <a href={item.href} class="tag" style="padding: 0.42rem 0.85rem; font-size: 0.88rem; text-decoration: none; background: var(--tizi-white);">
+            {item.label}
+          </a>
+        ))}
       </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>排名</th>
-              <th>品牌</th>
-              <th>折前月付 / 流量</th>
-              <th>优惠码</th>
-              <th>核心定位与推荐理由</th>
-              <th>直达入口</th>
-            </tr>
-          </thead>
-          <tbody>
-            {featuredBrands.map((b) => (
-              <tr>
-                <td class="meta-mono"><strong>#{b.rank}</strong></td>
-                <td><a href={`/brands/${b.slug}/`} style="font-weight: 600;">{b.name}</a></td>
-                <td class="meta-mono">{b.plans[0]?.priceText} / {b.plans[0]?.trafficText}</td>
-                <td><code class="tag tag-accent">{b.couponCode ?? '无'}</code></td>
-                <td style="font-size: 0.9rem; color: var(--tizi-muted);">{b.summary}</td>
-                <td style="white-space: nowrap;">
-                  <a href={`/brands/${b.slug}/`} style="margin-right: 0.75rem;">详情</a>
-                  {b.affiliateUrl && (
-                    <a href={b.affiliateUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" style="font-weight: 600; color: var(--tizi-accent-dark);">官网 →</a>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      {featuredReview && (
-        <div class="answer-box" style="margin-top: 1.5rem; margin-bottom: 0;">
-          <p class="answer-box-title">深度对比推荐阅读</p>
-          <p style="margin: 0;">
-            <a href={`/guides/${featuredReview.data.slug}/`} style="font-weight: 600;">{featuredReview.data.title} →</a>
-            <span style="color: var(--tizi-muted); font-size: 0.92rem; display: block; margin-top: 0.35rem;">
-              逐一拆解每一家为什么排在这个位置、适合什么人群，以及买完月付后如何 5 分钟自己验证晚高峰表现。含推广链接披露（<a href="/disclosure/">查看披露</a>）。
-            </span>
-          </p>
-        </div>
-      )}
     </div>
   </section>
 
@@ -112,7 +88,7 @@ const featuredBrands = getFeaturedBrands(6);
           <h2>新手教程与核心科普专栏</h2>
           <p>零基础客户端配置、五大代理协议彻底科普与买机场防坑实话，解决选型与使用过程中的核心疑问。</p>
         </div>
-        <a href="/guides/" class="section-more">浏览全部深度文章 →</a>
+        <a href="/guides/" class="section-more">全部深度文章 →</a>
       </div>
       <div class="three-col">
         {tutorialArticles.map((article) => (
@@ -127,22 +103,22 @@ const featuredBrands = getFeaturedBrands(6);
     </div>
   </section>
 
-  <!-- 4. 选购与自测方法指南 -->
+  <!-- 4. 精选深度文章与测评指南 -->
   <section class="section">
     <div class="container">
       <div class="section-header">
         <div>
-          <p class="eyebrow">BUYING &amp; TESTING GUIDES</p>
-          <h2>梯子测评与自测避坑指南</h2>
-          <p>看懂单线程与多线程、延迟口径、晚高峰拥堵与测速报告，买完月付自己 5 分钟就能验证好坏。</p>
+          <p class="eyebrow">EDITORIAL ARTICLES</p>
+          <h2>精选深度文章与评测指南</h2>
+          <p>覆盖高性价比机场排名拆解、测速方法、延迟与抖动、线路架构及 IP 核验。</p>
         </div>
-        <a href="/speed-test/" class="section-more">进入测速方法专题 →</a>
+        <a href="/guides/" class="section-more">查看全部 {allArticles.length} 篇 →</a>
       </div>
       <ul class="editorial-list">
         {coreGuides.map((article) => (
           <li class="editorial-list-item">
             <a href={`/guides/${article.data.slug}/`}>{article.data.title}</a>
-            <span class="meta-mono">{article.data.updatedAt}</span>
+            <span class="tag">{article.data.category}</span>
             <p class="editorial-list-desc">{article.data.directAnswer}</p>
           </li>
         ))}
@@ -150,7 +126,26 @@ const featuredBrands = getFeaturedBrands(6);
     </div>
   </section>
 
-  <!-- 4. 速度与延迟专题 & 5. 稳定性专题 -->
+  <!-- 5. 机场综合排名独立入口 -->
+  <section class="section-compact">
+    <div class="container">
+      <div class="answer-box" style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;">
+        <div style="max-width: 62ch;">
+          <p class="answer-box-title">AIRPORT RANKING DIRECTORY</p>
+          <h2 style="margin-bottom: 0.4rem;">查看完整机场综合排名与优惠码</h2>
+          <p style="margin: 0; color: var(--tizi-muted); font-size: 0.95rem;">
+            所有已核验机场品牌（当前收录 {brandCount} 家，持续扩充）均统一归档在「机场排名」专区，包含折前月付价格、月流量配额、单 GB 成本、专属优惠码与直达官网入口。
+          </p>
+        </div>
+        <div class="hero-actions" style="margin: 0;">
+          <a href="/brands/" class="btn btn-primary">进入机场排名 →</a>
+          <a href="/guides/six-airports-ranking-and-value-review/" class="btn btn-secondary">阅读排名拆解长文</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 速度与延迟专题 & 稳定性专题 -->
   <section class="section">
     <div class="container two-col">
       <div>
@@ -189,7 +184,7 @@ const featuredBrands = getFeaturedBrands(6);
     </div>
   </section>
 
-  <!-- 6. 线路与 IP 专题 -->
+  <!-- 7. 线路与 IP 专题 -->
   <section class="section">
     <div class="container two-col">
       <div>
@@ -230,13 +225,13 @@ const featuredBrands = getFeaturedBrands(6);
     </div>
   </section>
 
-  <!-- 7. 客户端兼容指南 -->
+  <!-- 8. 客户端兼容指南 -->
   <section class="section">
     <div class="container">
       <div class="section-header">
         <div>
           <p class="eyebrow">CLIENT COMPATIBILITY</p>
-          <h2>客户端兼容指南</h2>
+          <h2>主流客户端兼容一览</h2>
           <p>覆盖 Windows、macOS、Android、iOS 平台及 Mihomo、sing-box、Xray 等主流内核。</p>
         </div>
         <a href="/clients/" class="section-more">全部客户端 →</a>
@@ -263,29 +258,6 @@ const featuredBrands = getFeaturedBrands(6);
           </tbody>
         </table>
       </div>
-    </div>
-  </section>
-
-  <!-- 8. 最新深度文章 -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <p class="eyebrow">DEEP GUIDES</p>
-          <h2>最新深度文章</h2>
-          <p>系统化中文原创教程，覆盖机场选型、测速方法、稳定性诊断、线路原理与客户端兼容。</p>
-        </div>
-        <a href="/guides/" class="section-more">浏览全部 {allArticles.length} 篇文章 →</a>
-      </div>
-      <ul class="editorial-list">
-        {latestArticles.map((article) => (
-          <li class="editorial-list-item">
-            <a href={`/guides/${article.data.slug}/`}>{article.data.title}</a>
-            <span class="tag">{article.data.category}</span>
-            <p class="editorial-list-desc">{article.data.description}</p>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 
