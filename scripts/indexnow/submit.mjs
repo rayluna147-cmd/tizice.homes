@@ -9,11 +9,25 @@
  *   INDEXNOW_KEY=your_key node scripts/indexnow/submit.mjs https://tizice.homes/guides/xxx/
  */
 
+import fs from 'node:fs';
+import path from 'node:path';
+
 const HOST = 'tizice.homes';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const BATCH_SIZE = 100;
 
-const key = process.env.INDEXNOW_KEY?.trim();
+function loadEnvKey() {
+  if (process.env.INDEXNOW_KEY?.trim()) return process.env.INDEXNOW_KEY.trim();
+  const envPath = path.resolve('.env');
+  if (fs.existsSync(envPath)) {
+    const content = fs.readFileSync(envPath, 'utf8');
+    const match = content.match(/^INDEXNOW_KEY=(.+)$/m);
+    if (match) return match[1].trim();
+  }
+  return '';
+}
+
+const key = loadEnvKey();
 const urls = process.argv.slice(2).filter((u) => u.startsWith(`https://${HOST}/`));
 
 if (!key || key.length < 8) {
