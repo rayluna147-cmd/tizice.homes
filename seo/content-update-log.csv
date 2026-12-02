@@ -3,3 +3,4 @@ date,url,change_type,reason,data_source,editor
 2026-11-29,/guides/,INITIAL_PUBLISH,发布首批20篇核心技术与测速方法文章,技术规范与公开网络协议文档,TIZICE Editorial Team
 2026-11-29,/methodology/,INITIAL_PUBLISH,公开测试方法、环境声明与五类信息来源标准,TIZICE 独立测试规范 v1.0,TIZICE Editorial Team
 2026-11-30,/guides/clash-shadowrocket-split-routing-ai-streaming/,NEW_ARTICLE,定期自动更新：发布 Clash 与小火箭 AI/流媒体分流规则实战教程,Mihomo/Shadowrocket 公开配置规范,TIZICE Editorial Team
+2026-12-02,/guides/chatgpt-claude-gemini-node-selection-guide/,NEW_ARTICLE,定期自动更新：发布 ChatGPT/Claude/Gemini 节点选择与防风控指南,OpenAI/Anthropic/Google 公开地区说明与编辑技术分析,TIZICE Editorial Team
