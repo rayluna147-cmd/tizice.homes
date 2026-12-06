@@ -1,0 +1,9 @@
+URL,HTML Title,H1,Meta Description,Canonical,Primary Keyword,Status
+/,机场推荐｜2026稳定机场、性价比机场与选择指南 - TIZICE,机场推荐：2026稳定机场、性价比机场与选择指南,"2026机场推荐指南，整理稳定机场与性价比机场品牌评测、套餐价格、流量规则、线路类型分析与客户端兼容信息，涵盖Clash、小火箭、Windows、Mac、Android及iOS客户端，帮助用户了解机场选择标准与使用场景。",https://tizice.homes/,机场推荐,PASS
+/brands/,机场品牌档案库：核验信息、线路类型、协议与客户端兼容 - TIZICE,机场品牌档案库,"TIZICE 可扩展机场品牌档案数据库，记录经过核验的套餐、线路类型、IP 属性、支持协议、优缺点与关联测试报告。",https://tizice.homes/brands/,机场排行榜,PASS
+/speed-test/,梯子测速指南：测试方法、速度指标与结果分析 - TIZICE,梯子测速指南：建立可复现的网络性能测试流程,"系统介绍梯子测速的标准流程、本地宽带基线核对、单线程与多线程吞吐量测试、延迟与抖动解读以及常见测速误区。",https://tizice.homes/speed-test/,梯子测速,PASS
+/clients/,机场客户端兼容性指南：Windows、macOS、Android、iOS 与主流内核 - TIZICE,机场客户端兼容性与平台选型指南,"覆盖 Clash Verge Rev、Mihomo、Shadowrocket、Quantumult X、Stash、v2rayN、v2rayNG 与 sing-box 的协议支持、分流能力与测速口径说明。",https://tizice.homes/clients/,机场客户端,PASS
+/clients/clash/,Clash 生态（Mihomo / Meta） 兼容性与测速指南 - TIZICE,Clash 生态（Mihomo / Meta）：协议兼容性与测速注意事项,"以规则分流（Rule-based Routing）见长的代理内核生态，目前主流维护分支为 Mihomo（原 Clash.Meta）。",https://tizice.homes/clients/clash/,Clash机场推荐,PASS
+/clients/shadowrocket/,Shadowrocket（小火箭） 兼容性与测速指南 - TIZICE,Shadowrocket（小火箭）：协议兼容性与测速注意事项,"iOS 平台普及率极高的网络代理工具，支持几乎所有主流机场订阅格式与常见传输协议。",https://tizice.homes/clients/shadowrocket/,小火箭机场推荐,PASS
+/routes/,机场线路专题：中转、BGP、直连与 IPLC/IEPL 专线分析 - TIZICE,机场线路专题：直连、中转、BGP 与跨境专线,"解析机场常见网络线路架构：中转线路、BGP 多线入口、公网直连与 IPLC/IEPL 跨境专线的原理、延迟特征与晚高峰表现差异。",https://tizice.homes/routes/,机场线路,PASS
+/guides/six-airports-ranking-and-value-review/,2026 高性价比机场综合排名与选购实话（持续更新）：光年梯、极连云、快狸、速界、边缘节点、可信云 - TIZICE,2026 高性价比机场综合排名与选购实话（持续更新）：光年梯、极连云、快狸、速界、边缘节点、可信云,"持续更新的机场综合排名与选购实话：结合折前月付价格、流量配额、单 GB 成本、优惠码与实际适用场景，当前收录光年梯、极连云、快狸、速界、边缘节点与可信云。",https://tizice.homes/guides/six-airports-ranking-and-value-review/,性价比机场,PASS

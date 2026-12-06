@@ -4,9 +4,9 @@ export const SITE = {
   brandZh: '梯子测评',
   subtitle: 'INDEPENDENT NETWORK REVIEWS',
   slogan: '选择之前，先了解真实表现与性价比。',
-  defaultTitle: '梯子测评与机场推荐排名｜套餐性价比、线路分析与客户端指南 - TIZICE',
+  defaultTitle: '机场推荐｜2026稳定机场、性价比机场与选择指南 - TIZICE',
   defaultDescription:
-    'TIZICE（梯子测评）专注机场品牌综合排名、套餐流量性价比对比、专属优惠码核验、线路与 IP 分析及主流客户端兼容指南，帮助你做出理性选择。',
+    '2026机场推荐指南，整理稳定机场与性价比机场品牌评测、套餐价格、流量规则、线路类型分析与客户端兼容信息，涵盖Clash、小火箭、Windows、Mac、Android及iOS客户端，帮助用户了解机场选择标准与使用场景。',
   lang: 'zh-CN',
   ogImage: '/images/og-default.svg',
   email: 'editorial@tizice.homes',
